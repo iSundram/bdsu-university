@@ -29,7 +29,9 @@
   transition: transform 0.3s var(--ease);
 }
 .brand:hover { transform: translateY(-1px); }
-.brand img { height: 32px; width: auto; }
+.brand img { width: auto; }
+.brand__full { height: 38px; }
+.brand__seal { display: none; height: 34px; }
 
 .nav {
   display: flex;
@@ -154,8 +156,9 @@
   .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
 }
 @media (max-width: 640px) {
-  .brand { padding: 7px 14px 7px 10px; }
-  .brand img { height: 26px; }
+  .brand { padding: 6px 10px; }
+  .brand__full { display: none; }
+  .brand__seal { display: block; height: 32px; }
   .nav__actions .btn { display: none; }
   .footer__grid { grid-template-columns: 1fr; gap: 28px; }
 }

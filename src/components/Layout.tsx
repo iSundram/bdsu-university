@@ -86,7 +86,8 @@ function Header() {
       <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="container header__inner">
           <Link to="/" className="brand" aria-label="Babu Dinesh Singh University — home">
-            <img src="/assets/logo.png" alt="Babu Dinesh Singh University" />
+            <img src="/assets/logo.png" alt="Babu Dinesh Singh University" className="brand__full" />
+            <img src="/assets/logo-seal.png" alt="Babu Dinesh Singh University" className="brand__seal" />
           </Link>
           <nav className="nav" aria-label="Primary">
             {NAV.map((item) => (
@@ -132,7 +133,7 @@ function Header() {
 
       <div className={`mobile-menu ${open ? 'is-open' : ''}`} aria-hidden={!open}>
         <div className="mobile-menu__top">
-          <img src="/assets/logo.png" alt="BDSU" />
+          <img src="/assets/logo.png" alt="Babu Dinesh Singh University" />
           <button className="nav__icon-btn" onClick={() => setOpen(false)} aria-label="Close menu">
             <X size={20} />
           </button>

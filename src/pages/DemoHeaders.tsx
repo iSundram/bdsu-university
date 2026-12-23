@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight, MoveVertical, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, MoveVertical, Sparkles, Monitor, Smartphone } from 'lucide-react'
 import '../styles/demo.css'
 
 function PreviewCard({
@@ -21,6 +21,7 @@ function PreviewCard({
   render: (scrolled: boolean) => React.ReactNode
 }) {
   const [scrolled, setScrolled] = useState(false)
+  const [view, setView] = useState<'desktop' | 'mobile'>('desktop')
   return (
     <article className="demo-card">
       <div className="demo-card__meta">
@@ -35,14 +36,18 @@ function PreviewCard({
             {specs.map((s) => <span key={s}>{s}</span>)}
           </div>
         </div>
-        <div className="demo-card__ctrl">
+        <div className="demo-card__ctrl" style={{ flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
+          <div className="view-toggle">
+            <button className={view === 'desktop' ? 'is-active' : ''} onClick={() => setView('desktop')}><Monitor size={12} /> Desktop</button>
+            <button className={view === 'mobile' ? 'is-active' : ''} onClick={() => setView('mobile')}><Smartphone size={12} /> Mobile</button>
+          </div>
           <button className="stage__scroll-toggle" onClick={() => setScrolled((s) => !s)}>
             <MoveVertical size={13} /> {scrolled ? 'Scrolled state' : 'Preview scrolled state'}
           </button>
         </div>
       </div>
 
-      <div className={`stage ${scrolled ? 'is-scrolled' : ''}`}>
+      <div className={`stage ${scrolled ? 'is-scrolled' : ''} ${view === 'mobile' ? 'is-mobile' : ''}`}>
         <div className="stage__chrome">
           <i /><i /><i /><span>bdsu.ac.in</span>
         </div>
@@ -100,7 +105,7 @@ export default function DemoHeaders() {
             specs={['Glass blur', 'Pill nav', 'Scroll morph', 'Mega-menu ready']}
             render={(scrolled) => (
               <div className={`dh dh1 ${scrolled ? 'scrolled' : ''}`}>
-                <span className="dh__logo"><i>B</i> BDSU</span>
+                <span className="dh__logo"><img src="/assets/logo.png" alt="Babu Dinesh Singh University" className="dh-logo-full" /><img src="/assets/logo-seal.png" alt="BDSU" className="dh-logo-seal" /><button className="dh__burger" aria-label="Menu"><span /><span /></button></span>
                 <nav className="dh__nav">
                   <div className="dh__links">
                     {NAV.map((l, i) => <a key={l} href="#" className={i === 0 ? 'active' : ''} onClick={(e) => e.preventDefault()}>{l}</a>)}
@@ -118,7 +123,7 @@ export default function DemoHeaders() {
             specs={['Cut-out tabs', 'Progress bar', 'Orange active dot', 'Hero-integrated']}
             render={(scrolled) => (
               <div className={`dh dh2 ${scrolled ? 'scrolled' : ''}`}>
-                <span className="dh__notch dh__notch--logo"><span className="dh__logo"><i>B</i> BDSU</span></span>
+                <span className="dh__notch dh__notch--logo"><span className="dh__logo"><img src="/assets/logo.png" alt="Babu Dinesh Singh University" className="dh-logo-full" /><img src="/assets/logo-seal.png" alt="BDSU" className="dh-logo-seal" /><button className="dh__burger" aria-label="Menu"><span /><span /></button></span></span>
                 <nav className="dh__nav">
                   <div className="dh__links">
                     {NAV.map((l, i) => <a key={l} href="#" className={i === 0 ? 'active' : ''} onClick={(e) => e.preventDefault()}>{l}</a>)}
@@ -137,7 +142,7 @@ export default function DemoHeaders() {
             specs={['Frosted ribbon', 'Underline sweep', 'Pulse status', 'Magnetic CTA']}
             render={(scrolled) => (
               <div className={`dh dh3 ${scrolled ? 'scrolled' : ''}`}>
-                <span className="dh__logo"><i>B</i> BDSU</span>
+                <span className="dh__logo"><img src="/assets/logo.png" alt="Babu Dinesh Singh University" className="dh-logo-full" /><img src="/assets/logo-seal.png" alt="BDSU" className="dh-logo-seal" /><button className="dh__burger" aria-label="Menu"><span /><span /></button></span>
                 <nav className="dh__links">
                   {NAV.map((l, i) => <a key={l} href="#" className={i === 0 ? 'active' : ''} onClick={(e) => e.preventDefault()}>{l}</a>)}
                 </nav>
@@ -155,7 +160,7 @@ export default function DemoHeaders() {
             hero="light"
             render={(scrolled) => (
               <div className={`dh dh4 ${scrolled ? 'scrolled' : ''}`}>
-                <span className="dh__word">bdsu<sup>✦</sup></span>
+                <span className="dh__logo"><img src="/assets/logo.png" alt="Babu Dinesh Singh University" className="dh-logo-full" /><img src="/assets/logo-seal.png" alt="BDSU" className="dh-logo-seal" /><button className="dh__burger" aria-label="Menu"><span /><span /></button></span>
                 <nav className="dh__links">
                   {NAV.map((l, i) => (
                     <a key={l} href="#" className={i === 0 ? 'active' : ''} onClick={(e) => e.preventDefault()}>
@@ -175,7 +180,7 @@ export default function DemoHeaders() {
             specs={['⌘K search pill', 'Segmented nav', 'Faculty mega-menu', 'Utility-first']}
             render={(scrolled) => (
               <div className={`dh dh5 ${scrolled ? 'scrolled' : ''}`}>
-                <span className="dh__logo"><i>B</i> BDSU</span>
+                <span className="dh__logo"><img src="/assets/logo.png" alt="Babu Dinesh Singh University" className="dh-logo-full" /><img src="/assets/logo-seal.png" alt="BDSU" className="dh-logo-seal" /><button className="dh__burger" aria-label="Menu"><span /><span /></button></span>
                 <span className="dh__search">Search programmes… <kbd>⌘K</kbd></span>
                 <nav className="dh__seg">
                   {NAV.slice(0, 5).map((l, i) => <a key={l} href="#" className={i === 0 ? 'active' : ''} onClick={(e) => e.preventDefault()}>{l}</a>)}

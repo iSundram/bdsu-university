@@ -134,3 +134,39 @@
   .dh4 .dh__links { display: none; }
   .dh3 .dh__status { display: none; }
 }
+
+/* ---------- Original long logo in header previews ---------- */
+.dh__logo { padding: 0; background: transparent !important; box-shadow: none !important; }
+.dh__logo img { height: 30px; width: auto; display: block; }
+.dh__logo .dh-logo-seal { display: none; height: 30px; }
+.dh1 .dh__logo, .dh2 .dh__notch--logo .dh__logo, .dh3 .dh__logo, .dh5 .dh__logo { background: transparent; }
+.dh2 .dh__notch--logo { padding: 9px 16px 11px; }
+.dh4 .dh__logo img { height: 30px; }
+.dh3 .dh__logo img { height: 28px; }
+.dh5 .dh__logo img { height: 26px; }
+
+.dh__burger { display: none; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); flex-direction: column; align-items: center; justify-content: center; gap: 4px; flex-shrink: 0; }
+.dh__burger span { width: 12px; height: 1.5px; background: #fff; border-radius: 2px; }
+
+.stage { transition: width .45s cubic-bezier(.16,1,.3,1), height .45s cubic-bezier(.16,1,.3,1); }
+.stage.is-mobile { width: min(390px, 100%); margin: 0 auto; height: 470px; }
+.stage.is-mobile .dh__links,
+.stage.is-mobile .dh__nav,
+.stage.is-mobile .dh__search,
+.stage.is-mobile .dh__seg,
+.stage.is-mobile .dh__status,
+.stage.is-mobile .dh__cta,
+.stage.is-mobile .dh5__mega { display: none !important; }
+.stage.is-mobile .dh { padding: 10px 12px; align-items: center; justify-content: space-between; }
+.stage.is-mobile .dh2 { padding: 0; align-items: flex-start; }
+.stage.is-mobile .dh2 .dh__notch--logo { border-radius: 0 0 14px 0; padding: 8px 14px 10px; }
+.stage.is-mobile .dh-logo-full { display: none; }
+.stage.is-mobile .dh-logo-seal { display: block; }
+.stage.is-mobile .dh__burger { display: inline-flex; }
+.stage.is-mobile .stage__hero { padding: 56px 20px 20px; }
+.stage.is-mobile .dh3 { background: rgba(255,255,255,.86); }
+.view-toggle { display: inline-flex; background: var(--soft); border-radius: 100px; padding: 3px; }
+.view-toggle button { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 100px; font-size: 0.68rem; font-weight: 600; color: var(--ink-soft); transition: background .2s, color .2s; }
+.view-toggle button.is-active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(23,23,23,.08); }
+.dh1 .dh__logo { background: #fff !important; padding: 6px 12px 6px 9px !important; border-radius: 100px; box-shadow: 0 1px 2px rgba(23,23,23,.05) !important; }
+.dh1 .dh__logo img { height: 26px; }
