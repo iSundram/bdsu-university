@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { X, BookOpen, Wifi, Home, Trophy, Utensils, HeartPulse, Users, Bus, Dumbbell, Stethoscope, Music } from 'lucide-react'
+import { X, BookOpen, Wifi, Home, Trophy, Utensils, HeartPulse, Users, Bus, Dumbbell, Stethoscope, Music, Check } from 'lucide-react'
 import { GALLERY } from '../data/site'
+import { INFRASTRUCTURE, PLACEMENT_MODULES, RECRUITER_LOGOS } from '../data/prospectus'
 import { Reveal, SectionHead } from '../components/ui'
 
 const FACILITIES = [
@@ -111,6 +112,67 @@ export default function Campus() {
                 interview skills, find internships and explore entrepreneurship.
               </p>
               <Link to="/academics" className="link-arrow">Explore programmes →</Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionHead
+            eyebrow="Prospectus · Campus at a glance"
+            title={<>Infrastructure & <em>facilities.</em></>}
+            copy="A green, connected campus with the facilities students need for academic and personal growth."
+          />
+          <div className="mini-feature-grid">
+            {INFRASTRUCTURE.map((f, i) => (
+              <Reveal key={f.name} delay={Math.min(i * 40, 200)}>
+                <div className={`college-card college-card--${f.tone}`} style={{ minHeight: 150, padding: 22, height: '100%' }}>
+                  <h3 style={{ fontSize: '1.05rem' }}>{f.name}</h3>
+                  <p style={{ fontSize: '0.78rem' }}>{f.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--paper">
+        <div className="container">
+          <SectionHead
+            eyebrow="Training & placement"
+            title={<>A cutting-edge <em>learning ecosystem.</em></>}
+            copy="The Training & Placement Cell builds employability skills from the first year, with modules that prepare students for interviews and industry."
+          />
+          <div className="pros-two">
+            <Reveal>
+              <div className="msg-card">
+                <span className="pill pill--mint" style={{ alignSelf: 'flex-start' }}>Training modules delivered</span>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {PLACEMENT_MODULES.map((m) => (
+                    <span key={m} className="pill pill--white"><Check size={12} /> {m}</span>
+                  ))}
+                </div>
+                <p style={{ marginTop: 8 }}>
+                  Alongside the placement cell, the university runs a Counselling & Guidance Cell and an incubation centre
+                  for entrepreneurship, helping students explore careers and build ventures.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={100}>
+              <div className="msg-card">
+                <span className="eyebrow">Industry connections</span>
+                <h3 style={{ fontSize: '1.4rem' }}>Recruiters & partners</h3>
+                <p>Students benefit from internships, industry visits and placement drives with leading companies.</p>
+                <div className="recruiter-row">
+                  {RECRUITER_LOGOS.map((r) => (
+                    <span key={r} className="recruiter-chip">{r}</span>
+                  ))}
+                </div>
+                <div style={{ marginTop: 'auto', paddingTop: 16 }}>
+                  <Link to="/contact" className="btn btn--outline btn--sm">Contact placement cell</Link>
+                </div>
+              </div>
             </Reveal>
           </div>
         </div>

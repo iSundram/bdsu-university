@@ -25,7 +25,6 @@ const NAV = [
   { label: 'Admissions', to: '/admissions' },
   { label: 'Campus', to: '/campus' },
   { label: 'Notices', to: '/notices' },
-  { label: 'Prospectus', to: '/prospectus' },
   { label: 'Contact', to: '/contact' },
 ]
 
@@ -188,14 +187,14 @@ function Footer() {
               <Link to="/admissions">Admissions & Fees</Link>
               <Link to="/campus">Campus Life</Link>
               <Link to="/notices">Notices & News</Link>
-              <Link to="/prospectus">Prospectus 2026–27</Link>
-              <Link to="/disclosure">Public Self-Disclosure</Link>
+              <Link to="/about#prospectus">Prospectus 2026–27</Link>
+              <Link to="/about#disclosure">Public Self-Disclosure</Link>
               <Link to="/contact">Contact & Directory</Link>
             </div>
             <div className="footer__col">
               <h4>Resources</h4>
-              <Link to="/prospectus">Prospectus 2026–27</Link>
-              <Link to="/disclosure">Mandatory Public Disclosure</Link>
+              <Link to="/about#prospectus">Prospectus 2026–27</Link>
+              <Link to="/about#disclosure">Mandatory Public Disclosure</Link>
               <a href="https://bdsu.ac.in/wp-content/uploads/2025/08/UGC-Proforma-of-information-by-State-Private-Universities_compressed.pdf" target="_blank" rel="noreferrer">UGC Proforma</a>
               <a href="https://bdsu.ac.in/" target="_blank" rel="noreferrer">Anti-Ragging Cell</a>
               <a href="https://bdsu.ac.in/" target="_blank" rel="noreferrer">Photo & Video Gallery</a>

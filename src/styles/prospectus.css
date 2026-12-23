@@ -115,3 +115,19 @@
 .council-grid > .reveal > div { height: 100%; }
 @media (max-width: 900px) { .council-grid > .reveal { flex: 0 0 calc(33.333% - 12px); } }
 @media (max-width: 560px) { .council-grid > .reveal { flex: 0 0 calc(50% - 12px); min-width: 0; } }
+
+/* ---------- Integrated sections on About ---------- */
+.disclosure-explorer { display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start; }
+.disclosure-tabs { display: flex; flex-direction: column; gap: 4px; background: var(--soft); border-radius: 20px; padding: 8px; }
+.disclosure-tab { display: flex; align-items: center; gap: 10px; text-align: left; padding: 11px 14px; border-radius: 12px; font-size: 0.82rem; font-weight: 500; color: var(--ink-soft); transition: background .2s, color .2s; }
+.disclosure-tab span { font-size: 0.62rem; font-weight: 700; color: var(--muted); }
+.disclosure-tab:hover { background: rgba(255,255,255,.6); color: var(--ink); }
+.disclosure-tab.is-active { background: #fff; color: var(--ink); box-shadow: var(--shadow-card); }
+.disclosure-tab.is-active span { color: var(--orange); }
+.disclosure-panel { min-width: 0; }
+#prospectus, #disclosure, #aicte { scroll-margin-top: 110px; }
+@media (max-width: 900px) {
+  .disclosure-explorer { grid-template-columns: 1fr; }
+  .disclosure-tabs { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  .disclosure-tab { white-space: nowrap; flex-shrink: 0; }
+}

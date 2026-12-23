@@ -1,7 +1,71 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Landmark, ScrollText, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Landmark, ScrollText, ShieldCheck, Download, Check } from 'lucide-react'
 import { UNIVERSITY, LEADERSHIP, APPROVALS } from '../data/site'
+import {
+  PROSPECTUS_MESSAGES,
+  PROSPECTUS_FEATURES,
+  CONSTITUENT_UNITS,
+  PROSPECTUS_HIGHLIGHTS,
+  DISCLOSURE,
+} from '../data/prospectus'
 import { Reveal, SectionHead } from '../components/ui'
+
+function DisclosureExplorer() {
+  const [active, setActive] = useState(0)
+  const group = DISCLOSURE[active]
+  return (
+    <div className="disclosure-explorer">
+      <div className="disclosure-tabs">
+        {DISCLOSURE.map((g, i) => (
+          <button
+            key={g.title}
+            className={`disclosure-tab ${i === active ? 'is-active' : ''}`}
+            onClick={() => setActive(i)}
+          >
+            <span>{String(i + 1).padStart(2, '0')}</span>
+            {g.title}
+          </button>
+        ))}
+      </div>
+      <div className="disclosure-panel">
+        <div className="disc-group__head">
+          <span className="badge-num">{String(active + 1).padStart(2, '0')}</span>
+          <h3 style={{ margin: 0 }}>{group.title}</h3>
+        </div>
+        {group.note && <p className="disc-note" style={{ marginBottom: 10 }}>{group.note}</p>}
+        <div className="disc-table-wrap">
+          <table className="disc-table">
+            <tbody>
+              {group.items.map((item) => (
+                <tr key={item.label}>
+                  <td>{item.label}</td>
+                  <td>
+                    {item.to ? (
+                      <Link to={item.to} className="disc-link">View <ArrowUpRight size={12} /></Link>
+                    ) : item.href ? (
+                      <a href={item.href} target="_blank" rel="noreferrer" className="disc-link">View <ArrowUpRight size={12} /></a>
+                    ) : item.status === 'N/A' ? (
+                      <span className="disc-na">N/A</span>
+                    ) : (
+                      <span className="disc-value">{item.value}</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="disc-note" style={{ marginTop: 14 }}>
+          Published in line with UGC guidelines on public self-disclosure.{' '}
+          <a href="https://bdsu.ac.in/wp-content/uploads/2025/08/public_disclosure.pdf" target="_blank" rel="noreferrer">
+            View UGC format (PDF)
+          </a>
+        </p>
+      </div>
+    </div>
+  )
+}
 
 export default function About() {
   return (
@@ -49,10 +113,9 @@ export default function About() {
             </Reveal>
             <Reveal delay={120}>
               <div className="about-facts">
-                <div className="about-fact"><strong>2023</strong><span>Established · 17 Feb 2023</span></div>
-                <div className="about-fact"><strong>16</strong><span>Faculties & Schools</span></div>
-                <div className="about-fact"><strong>70+</strong><span>Academic Programmes</span></div>
-                <div className="about-fact"><strong>10</strong><span>Council Recognitions</span></div>
+                {PROSPECTUS_HIGHLIGHTS.map((h) => (
+                  <div className="about-fact" key={h.label}><strong>{h.value}</strong><span>{h.label}</span></div>
+                ))}
                 <div className="about-fact"><strong>Jharkhand</strong><span>Act No. 06, 2023</span></div>
                 <div className="about-fact"><strong>Garhwa</strong><span>822114 · Jharkhand</span></div>
               </div>
@@ -136,41 +199,116 @@ export default function About() {
       <section className="section">
         <div className="container">
           <SectionHead
-            eyebrow="Statutory Framework"
-            title={<>Built on <em>transparency.</em></>}
-            copy="Energy and governance grounded in the Act, statutes and ordinances of the university."
+            eyebrow="Words of wisdom"
+            title={<>Messages from <em>the leadership.</em></>}
+            copy="Our leaders share their vision for BDSU and invite you to be part of the journey."
           />
-          <div className="docs-grid">
-            <Reveal className="docs-card">
-              <span className="pill pill--mint" style={{ marginBottom: 16 }}><Landmark size={14} /> Government of Jharkhand</span>
+          <div className="msg-grid">
+            {PROSPECTUS_MESSAGES.map((m, i) => (
+              <Reveal key={m.name} delay={i * 80}>
+                <div className="msg-card">
+                  <blockquote>“{m.quote}”</blockquote>
+                  <p>{m.text}</p>
+                  <div className="msg-card__person">
+                    <strong>{m.name}</strong>
+                    <small>{m.role}</small>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--paper pros-section" id="prospectus">
+        <div className="container">
+          <SectionHead
+            eyebrow="Prospectus 2026–27"
+            title={<>The prospectus, <em>decoded.</em></>}
+            copy="Everything from our printed prospectus — the BDSU advantage and our constituent colleges — now part of the website."
+            aside={
+              <a href={UNIVERSITY.prospectus} target="_blank" rel="noreferrer" className="btn btn--outline btn--sm">
+                <Download size={14} /> Print edition PDF
+              </a>
+            }
+          />
+          <div className="mini-feature-grid">
+            {PROSPECTUS_FEATURES.map((f, i) => (
+              <Reveal key={f.title} delay={Math.min(i * 30, 180)}>
+                <div className="mini-feature" style={{ height: '100%' }}>
+                  <div className="mini-feature__inner">
+                    <span className="badge-num" style={{ marginBottom: 14 }}>{String(i + 1).padStart(2, '0')}</span>
+                    <h4>{f.title}</h4>
+                    <p>{f.text}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="section-head" style={{ marginTop: 56, marginBottom: 26 }}>
+            <Reveal className="section-head__copy">
+              <span className="eyebrow">Constituent units</span>
+              <h2 style={{ marginTop: 12, fontSize: 'clamp(1.8rem, 3.2vw, 2.6rem)' }}>Colleges & <em>faculties.</em></h2>
+            </Reveal>
+          </div>
+          <div className="college-grid">
+            {CONSTITUENT_UNITS.map((c, i) => (
+              <Reveal key={c.name} delay={Math.min(i * 50, 200)}>
+                <div className={`college-card college-card--${c.tone}`} style={{ height: '100%' }}>
+                  <span className="pill pill--white" style={{ alignSelf: 'flex-start' }}>{c.tag}</span>
+                  <h3>{c.name}</h3>
+                  <p>{c.description}</p>
+                  <div className="college-progs">
+                    {c.programmes.map((p) => <span key={p}>{p}</span>)}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section pros-section" id="disclosure">
+        <div className="container">
+          <SectionHead
+            eyebrow="Governance"
+            title={<>Mandatory Public <em>Self-Disclosure.</em></>}
+            copy="In line with UGC guidelines, our institutional information, governance, academics and student support are published in the open — browse it by section."
+            aside={
+              <a href="https://bdsu.ac.in/wp-content/uploads/2025/08/public_disclosure.pdf" target="_blank" rel="noreferrer" className="btn btn--outline btn--sm">
+                <Download size={14} /> Original UGC format
+              </a>
+            }
+          />
+          <DisclosureExplorer />
+
+          <div className="docs-grid" style={{ marginTop: 18 }}>
+            <div className="docs-card">
+              <span className="pill pill--mint" style={{ marginBottom: 14 }}><Landmark size={14} /> Government of Jharkhand</span>
               <h3>Babu Dinesh Singh University Act, 2022</h3>
-              <p style={{ fontSize: '0.9rem' }}>
+              <p style={{ fontSize: '0.86rem' }}>
                 Notified in the Jharkhand Gazette vide No. 94, Ranchi, passed by the Jharkhand Assembly and assented to by the
                 Hon'ble Governor on 14 February 2023 (Jharkhand Act No. 06, 2023).
               </p>
-              <div style={{ marginTop: 20 }}>
-                <Link to="/notices" className="link-arrow">Read official notices <ArrowUpRight size={14} /></Link>
-              </div>
-            </Reveal>
-            <Reveal className="docs-card" delay={100}>
-              <span className="pill pill--saffron" style={{ marginBottom: 16 }}><ScrollText size={14} /> Approvals</span>
-              <h3>Recognitions & approvals</h3>
-              <p style={{ fontSize: '0.9rem', marginBottom: 16 }}>
-                Programmes are aligned with the relevant statutory councils and regulatory bodies.
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            </div>
+            <div className="docs-card">
+              <span className="pill pill--saffron" style={{ marginBottom: 14 }}><ScrollText size={14} /> Recognitions</span>
+              <h3>Approvals & statutory councils</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                 {APPROVALS.map((a) => (
-                  <span key={a.name} className="pill pill--outline" style={{ fontSize: '0.64rem' }}>{a.name}</span>
+                  <span key={a.name} className="pill pill--outline" style={{ fontSize: '0.62rem' }}>{a.name}</span>
                 ))}
               </div>
-            </Reveal>
+              <div style={{ marginTop: 16 }}>
+                <Link to="/admissions#aicte" className="link-arrow">AICTE approved intake <ArrowUpRight size={14} /></Link>
+              </div>
+            </div>
           </div>
-          <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 26 }}>
-            <a href="https://bdsu.ac.in/wp-content/uploads/2025/08/public_disclosure.pdf" target="_blank" rel="noreferrer" className="btn btn--dark">
-              Mandatory Public Self-Disclosure <ArrowUpRight size={16} />
-            </a>
-            <a href={UNIVERSITY.prospectus} target="_blank" rel="noreferrer" className="btn btn--ghost">
-              Download Prospectus <ArrowUpRight size={16} />
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 22 }}>
+            <Link to="/academics" className="btn btn--dark btn--sm">Explore 76 programmes <ArrowUpRight size={14} /></Link>
+            <a href="https://bdsu.ac.in/wp-content/uploads/2025/08/UGC-Proforma-of-information-by-State-Private-Universities_compressed.pdf" target="_blank" rel="noreferrer" className="btn btn--outline btn--sm">
+              <ShieldCheck size={14} /> UGC Proforma
             </a>
           </div>
         </div>

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check, Plus, Download, GraduationCap, Wallet, FileText } from 'lucide-react'
 import { ADMISSION_STEPS, FAQS, UNIVERSITY } from '../data/site'
+import { AICTE_EOA } from '../data/prospectus'
 import { Reveal, SectionHead } from '../components/ui'
 
 export default function Admissions() {
@@ -134,6 +135,50 @@ export default function Admissions() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section pros-section" id="aicte">
+        <div className="container">
+          <SectionHead
+            eyebrow="AICTE Extension of Approval"
+            title={<>Approved intake, <em>2025–26.</em></>}
+            copy={`${AICTE_EOA.authority} · ${AICTE_EOA.reference} · Approved on ${AICTE_EOA.approvalDate}.`}
+          />
+          <div className="aicte-grid">
+            <Reveal>
+              <div className="eoa-facts">
+                <h3>Approval details</h3>
+                <div className="eoa-fact"><span>Institution</span><span>{UNIVERSITY.name}</span></div>
+                <div className="eoa-fact"><span>Type</span><span>{AICTE_EOA.institutionType}</span></div>
+                <div className="eoa-fact"><span>Permanent ID</span><span>{AICTE_EOA.permanentId}</span></div>
+                <div className="eoa-fact"><span>Application ID</span><span>{AICTE_EOA.applicationId}</span></div>
+                <div className="eoa-fact"><span>Established</span><span>{AICTE_EOA.yearOfEstablishment}</span></div>
+                <div className="eoa-fact"><span>Sponsoring body</span><span>{AICTE_EOA.society}</span></div>
+                <ul className="eoa-notes">
+                  {AICTE_EOA.notes.map((n) => <li key={n}>{n}</li>)}
+                </ul>
+              </div>
+            </Reveal>
+            <Reveal delay={100}>
+              <div className="pros-table-wrap">
+                <table className="pros-table">
+                  <thead>
+                    <tr><th>Programme</th><th>Level</th><th className="t-center">Intake 2025–26</th></tr>
+                  </thead>
+                  <tbody>
+                    {AICTE_EOA.intake.map((r) => (
+                      <tr key={r.level + r.programme}>
+                        <td className="t-name">{r.programme}</td>
+                        <td><span className="pill pill--level" data-level={r.level}>{r.level}</span></td>
+                        <td className="t-center"><b>{r.intake}</b></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
