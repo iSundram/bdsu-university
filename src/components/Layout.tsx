@@ -8,9 +8,7 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  Menu,
   Phone,
-  Search,
   Twitter,
   X,
   Youtube,
@@ -58,6 +56,15 @@ function RippleEffect() {
   return null
 }
 
+/** Three-line trigger that morphs into a close icon. */
+function MenuLines({ open }: { open: boolean }) {
+  return (
+    <span className={`menu-lines ${open ? 'is-open' : ''}`} aria-hidden="true">
+      <i /><i /><i />
+    </span>
+  )
+}
+
 function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -76,8 +83,13 @@ function Header() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
     }
   }, [open])
 
@@ -118,40 +130,63 @@ function Header() {
             ))}
           </nav>
           <div className="nav__actions">
-            <Link to="/academics" className="nav__icon-btn" aria-label="Search programmes">
-              <Search size={17} />
-            </Link>
             <Link to="/admissions" className="btn btn--dark btn--sm">
               Apply Now <ArrowUpRight size={15} />
             </Link>
-            <button className="menu-toggle" onClick={() => setOpen(true)} aria-label="Open menu">
-              <Menu size={20} />
+            <button
+              className={`menu-toggle ${open ? 'is-open' : ''}`}
+              onClick={() => setOpen((o) => !o)}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+            >
+              <MenuLines open={open} />
             </button>
           </div>
         </div>
       </header>
 
-      <div className={`mobile-menu ${open ? 'is-open' : ''}`} aria-hidden={!open}>
-        <div className="mobile-menu__top">
-          <img src="/assets/logo.png" alt="Babu Dinesh Singh University" />
-          <button className="nav__icon-btn" onClick={() => setOpen(false)} aria-label="Close menu">
-            <X size={20} />
-          </button>
-        </div>
-        <nav className="mobile-menu__links" aria-label="Mobile">
-          {NAV.map((item, i) => (
-            <Link key={item.to} to={item.to} onClick={() => setOpen(false)}>
-              {item.label} <span>{String(i + 1).padStart(2, '0')}</span>
+      <div className={`menu-overlay ${open ? 'is-open' : ''}`} aria-hidden={!open}>
+        <button className="menu-overlay__backdrop" aria-label="Close menu" onClick={() => setOpen(false)} />
+        <div className="menu-card" role="dialog" aria-modal="true" aria-label="Site menu">
+          <div className="menu-bar">
+            <Link to="/" onClick={() => setOpen(false)} aria-label="Babu Dinesh Singh University — home">
+              <img src="/assets/logo.png" alt="Babu Dinesh Singh University" className="menu-bar__logo" />
             </Link>
-          ))}
-        </nav>
-        <div className="mobile-menu__foot">
-          <Link to="/admissions" className="btn btn--dark" onClick={() => setOpen(false)}>
-            Apply for 2026–27 <ArrowUpRight size={16} />
-          </Link>
-          <a href={`tel:${UNIVERSITY.phones[0].replace(/\s/g, '')}`}><Phone size={14} style={{ verticalAlign: -2, marginRight: 6 }} />{UNIVERSITY.phones[0]}</a>
-          <a href={`mailto:${UNIVERSITY.emails[0]}`}><Mail size={14} style={{ verticalAlign: -2, marginRight: 6 }} />{UNIVERSITY.emails[0]}</a>
-          <span style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>{UNIVERSITY.address}</span>
+            <div className="menu-bar__right">
+              <span className="menu-bar__close-label">Close</span>
+              <button className="menu-close" onClick={() => setOpen(false)} aria-label="Close menu">
+                <MenuLines open />
+              </button>
+            </div>
+          </div>
+
+          <nav className="menu-list" aria-label="Full menu">
+            {NAV.map((item, i) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="menu-item"
+                style={{ transitionDelay: open ? `${140 + i * 55}ms` : '0ms' }}
+                onClick={() => setOpen(false)}
+              >
+                <span className="menu-item__num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="menu-item__label">{item.label}</span>
+                <span className="menu-item__arrow"><ArrowUpRight size={22} /></span>
+              </Link>
+            ))}
+          </nav>
+
+          <div className="menu-card__foot">
+            <div className="menu-card__contact">
+              <a href={`tel:${UNIVERSITY.phones[0].replace(/\s/g, '')}`}><Phone size={13} /> {UNIVERSITY.phones[0]}</a>
+              <a href={`mailto:${UNIVERSITY.emails[0]}`}><Mail size={13} /> {UNIVERSITY.emails[0]}</a>
+            </div>
+            <div className="menu-card__socials">
+              {SOCIALS.map(({ href, label }) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer">{label}</a>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </>
@@ -188,8 +223,6 @@ function Footer() {
               <Link to="/admissions">Admissions & Fees</Link>
               <Link to="/campus">Campus Life</Link>
               <Link to="/notices">Notices & News</Link>
-              <Link to="/about#prospectus">Prospectus 2026–27</Link>
-              <Link to="/about#disclosure">Public Self-Disclosure</Link>
               <Link to="/contact">Contact & Directory</Link>
             </div>
             <div className="footer__col">
