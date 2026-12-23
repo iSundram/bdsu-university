@@ -6,6 +6,7 @@ import './styles/layout.css'
 import './styles/home.css'
 import './styles/home2.css'
 import './styles/pages.css'
+import './styles/prospectus.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

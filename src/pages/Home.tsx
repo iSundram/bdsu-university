@@ -449,9 +449,9 @@ function Cta() {
               </p>
               <div className="cta-card__actions">
                 <Link to="/admissions" className="btn btn--dark">Start your application <ArrowUpRight size={15} /></Link>
-                <a href={UNIVERSITY.prospectus} target="_blank" rel="noreferrer" className="btn btn--outline">
-                  Download prospectus
-                </a>
+                <Link to="/prospectus" className="btn btn--outline">
+                  Read the prospectus
+                </Link>
               </div>
             </div>
           </div>
