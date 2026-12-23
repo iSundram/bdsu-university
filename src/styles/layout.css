@@ -109,7 +109,7 @@
   padding: 13px 0; border-bottom: 1px solid var(--line);
   display: flex; align-items: center; justify-content: space-between; line-height: 1.05;
 }
-.mobile-menu__links a em { font-family: var(--font-serif); font-style: italic; }
+.mobile-menu__links a em { font-family: var(--font-serif); font-style: normal; }
 .mobile-menu__links a span { font-family: var(--font-sans); font-size: 0.62rem; color: var(--muted); letter-spacing: 0.1em; }
 .mobile-menu__foot { margin-top: auto; padding-top: 28px; display: flex; flex-direction: column; gap: 12px; }
 .mobile-menu__foot a { font-size: 0.84rem; color: var(--ink-soft); }

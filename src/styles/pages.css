@@ -188,8 +188,8 @@
 .mv-card { background: #fff; border: none; box-shadow: var(--shadow-card); border-radius: 24px; }
 .mv-card--mission { background: var(--ink); }
 .step-card { background: #fff; border: none; border-radius: 22px; box-shadow: var(--shadow-card); }
-.step-card__n { color: var(--orange); font-family: var(--font-serif); font-style: italic; }
-.h2--serif em, .page-hero h1 em, .section-head h2 em { font-family: var(--font-serif); font-style: italic; }
+.step-card__n { color: var(--orange); font-family: var(--font-serif); font-style: normal; }
+.h2--serif em, .page-hero h1 em, .section-head h2 em { font-family: var(--font-serif); font-style: normal; }
 .mv-card h3, .about-copy h2, .section-head h2 { font-family: var(--font-sans); }
 .mv-card--mission .pill--saffron { background: var(--yellow); }
 .facility-card__icon, .contact-card__icon { background: var(--soft); color: var(--ink); }

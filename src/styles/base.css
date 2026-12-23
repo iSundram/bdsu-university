@@ -33,7 +33,7 @@
   --shadow-deep: 0 50px 90px -30px rgba(23, 23, 23, 0.45);
   --ease: cubic-bezier(0.44, 0, 0.56, 1);
   --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Bodoni Moda', 'Times New Roman', serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
   --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
   --font-dev: 'Noto Sans Devanagari', 'Manrope', sans-serif;
   --max: 1280px;
@@ -73,9 +73,9 @@ h2 { font-size: clamp(2.1rem, 5vw, 4.4rem); line-height: 1.02; letter-spacing: -
 h3 { font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.1; letter-spacing: -0.03em; }
 em, .italic {
   font-family: var(--font-serif);
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
 }
 p { color: var(--ink-soft); }
 

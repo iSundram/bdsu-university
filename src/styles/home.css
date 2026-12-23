@@ -27,9 +27,9 @@
 .hero h1 { margin: 20px 0 24px; color: #fff; display: flex; flex-direction: column; align-items: flex-start; }
 .hero h1 > span { font-family: var(--font-sans); font-weight: 500; letter-spacing: -0.055em; line-height: 0.92; }
 .hero h1 em {
-  font-family: var(--font-serif); font-style: italic; font-weight: 400;
-  letter-spacing: -0.03em; line-height: 1; color: #fff; margin-top: 0.04em;
-  font-size: 0.62em;
+  font-family: var(--font-serif); font-style: normal; font-weight: 400;
+  letter-spacing: -0.015em; line-height: 1; color: #fff; margin-top: 0.04em;
+  font-size: 0.78em;
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .hero__p { max-width: 46ch; margin-top: 24px; color: rgba(255, 255, 255, 0.76); font-size: 0.92rem; line-height: 1.65; }
