@@ -7,14 +7,12 @@ import Admissions from './pages/Admissions'
 import Campus from './pages/Campus'
 import Notices from './pages/Notices'
 import Contact from './pages/Contact'
-import DemoHeaders from './pages/DemoHeaders'
 import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/demo-h" element={<DemoHeaders />} />
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
