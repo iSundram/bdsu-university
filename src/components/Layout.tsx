@@ -36,13 +36,35 @@ const SOCIALS = [
   { Icon: Youtube, href: 'https://www.youtube.com/@BABUDINESHSINGHUNIVERSITY', label: 'YouTube' },
 ]
 
+/** Global press ripple for every .btn, like a tactile pill click. */
+function RippleEffect() {
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest('.btn') as HTMLElement | null
+      if (!target) return
+      const rect = target.getBoundingClientRect()
+      const size = Math.max(rect.width, rect.height)
+      const span = document.createElement('span')
+      span.className = 'ripple'
+      span.style.width = span.style.height = `${size}px`
+      span.style.left = `${e.clientX - rect.left - size / 2}px`
+      span.style.top = `${e.clientY - rect.top - size / 2}px`
+      target.appendChild(span)
+      window.setTimeout(() => span.remove(), 650)
+    }
+    document.addEventListener('pointerdown', onDown)
+    return () => document.removeEventListener('pointerdown', onDown)
+  }, [])
+  return null
+}
+
 function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const location = useLocation()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    const onScroll = () => setScrolled(window.scrollY > 14)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -61,21 +83,6 @@ function Header() {
 
   return (
     <>
-      <div className="topbar">
-        <div className="container topbar__inner">
-          <div className="topbar__contact">
-            <span><Phone size={13} /> {UNIVERSITY.phones[0]}</span>
-            <span><Mail size={13} /> {UNIVERSITY.emails[0]}</span>
-          </div>
-          <div className="topbar__links">
-            <a href="/#campus">Campus</a>
-            <a href="https://bdsu.ac.in/" target="_blank" rel="noreferrer">Students</a>
-            <a href="https://bdsu.ac.in/" target="_blank" rel="noreferrer">Staff</a>
-            <a href="/notices">Notices</a>
-            <a href="https://bdsu.ac.in/wp-content/uploads/2026/09/BDSU-PROSPECTUS.pdf" target="_blank" rel="noreferrer">Prospectus</a>
-          </div>
-        </div>
-      </div>
       <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="container header__inner">
           <Link to="/" className="brand" aria-label="Babu Dinesh Singh University — home">
@@ -154,31 +161,24 @@ function Footer() {
   const [email, setEmail] = useState('')
   const [done, setDone] = useState(false)
   return (
-    <footer className="footer grain">
+    <footer className="footer">
       <div className="footer__top">
         <div className="container">
-          <div className="footer__cta">
-            <div>
-              <span className="eyebrow" style={{ color: 'var(--mint)' }}>Join the class of 2026</span>
-              <h2 style={{ marginTop: 16 }}>Your future starts <em>right here.</em></h2>
-              <p className="footer__motto">{UNIVERSITY.motto}</p>
-            </div>
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <Link to="/admissions" className="btn btn--saffron">Apply Now <ArrowUpRight size={16} /></Link>
-              <a href={UNIVERSITY.prospectus} target="_blank" rel="noreferrer" className="btn btn--ghost" style={{ borderColor: 'rgba(251,249,243,0.3)', color: 'var(--paper)' }}>
-                Prospectus
-              </a>
-            </div>
-          </div>
-
           <div className="footer__grid">
             <div className="footer__brand">
               <img src="/assets/logo.png" alt="Babu Dinesh Singh University" />
               <p>
-                {UNIVERSITY.name}, Garhwa — a state private university established in 2023. A hub for medicine, dental, pharmacy,
-                nursing, paramedical, homoeopathy, law, engineering and education in Jharkhand.
+                A state private university in Garhwa, Jharkhand — bringing medicine, engineering, pharmacy, nursing, law
+                and the liberal arts together since 2023.
               </p>
-              <p style={{ marginTop: 14, color: 'var(--saffron)', fontFamily: 'var(--font-dev)' }}>{UNIVERSITY.motto}</p>
+              <p className="footer__motto">{UNIVERSITY.motto}</p>
+              <div className="footer__social" style={{ marginTop: 18 }}>
+                {SOCIALS.map(({ Icon, href, label }) => (
+                  <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}>
+                    <Icon size={15} />
+                  </a>
+                ))}
+              </div>
             </div>
             <div className="footer__col">
               <h4>Explore</h4>
@@ -190,17 +190,16 @@ function Footer() {
               <Link to="/contact">Contact & Directory</Link>
             </div>
             <div className="footer__col">
-              <h4>Quick Links</h4>
+              <h4>Resources</h4>
               <a href={UNIVERSITY.prospectus} target="_blank" rel="noreferrer">Prospectus 2026–27</a>
               <a href="https://bdsu.ac.in/wp-content/uploads/2025/08/public_disclosure.pdf" target="_blank" rel="noreferrer">Mandatory Public Disclosure</a>
               <a href="https://bdsu.ac.in/wp-content/uploads/2025/08/UGC-Proforma-of-information-by-State-Private-Universities_compressed.pdf" target="_blank" rel="noreferrer">UGC Proforma</a>
               <a href="https://bdsu.ac.in/" target="_blank" rel="noreferrer">Anti-Ragging Cell</a>
-              <a href="https://bdsu.ac.in/" target="_blank" rel="noreferrer">Alumni Association</a>
               <a href="https://bdsu.ac.in/" target="_blank" rel="noreferrer">Photo & Video Gallery</a>
             </div>
             <div className="footer__col">
               <h4>Stay in the loop</h4>
-              <p style={{ fontSize: '0.84rem', color: 'rgba(251,249,243,0.68)' }}>
+              <p style={{ fontSize: '0.84rem', color: 'var(--ink-soft)' }}>
                 Notices, admissions and campus updates — straight to your inbox.
               </p>
               <form
@@ -213,11 +212,11 @@ function Footer() {
                 <input type="email" placeholder="you@email.com" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Email address" required />
                 <button type="submit" aria-label="Subscribe"><Send size={15} /></button>
               </form>
-              {done && <p className="footer__note" style={{ color: 'var(--mint)' }}>Thank you — we'll keep you posted.</p>}
-              <div style={{ marginTop: 18, display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: '0.78rem', color: 'rgba(251,249,243,0.7)' }}>
+              {done && <p className="footer__note">Thank you — we'll keep you posted.</p>}
+              <div style={{ marginTop: 16, display: 'flex', gap: 8, flexWrap: 'wrap', fontSize: '0.78rem', color: 'var(--ink-soft)' }}>
                 <span style={{ display: 'inline-flex', gap: 6 }}><Phone size={13} /> {UNIVERSITY.phones[0]}</span>
               </div>
-              <div style={{ fontSize: '0.78rem', color: 'rgba(251,249,243,0.7)', display: 'flex', gap: 6, marginTop: 6 }}>
+              <div style={{ fontSize: '0.78rem', color: 'var(--ink-soft)', display: 'flex', gap: 6, marginTop: 6 }}>
                 <MapPin size={14} style={{ flexShrink: 0, marginTop: 3 }} /> {UNIVERSITY.address}
               </div>
             </div>
@@ -225,13 +224,6 @@ function Footer() {
 
           <div className="footer__bottom">
             <span>© {new Date().getFullYear()} {UNIVERSITY.name}, Garhwa. All rights reserved.</span>
-            <div className="footer__social">
-              {SOCIALS.map(({ Icon, href, label }) => (
-                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}>
-                  <Icon size={15} />
-                </a>
-              ))}
-            </div>
             <span>Estd. 2023 · Jharkhand Act No. 06, 2023</span>
           </div>
         </div>
@@ -252,6 +244,7 @@ export default function Layout() {
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
+      <RippleEffect />
       <Header />
       <ScrollToTop />
       <main id="main">

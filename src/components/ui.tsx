@@ -57,7 +57,7 @@ export function Counter({ value, suffix = '' }: { value: number; suffix?: string
     }
   }, [value])
   return (
-    <span ref={ref} className="stats__num">
+    <span ref={ref}>
       {n.toLocaleString('en-IN')}
       <span>{suffix}</span>
     </span>

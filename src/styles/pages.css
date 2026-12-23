@@ -166,3 +166,45 @@
   .notice-list--full .notice-row { grid-template-columns: 1fr; gap: 6px; }
   .notice-row__link { display: none; }
 }
+
+/* ---------- Reference-style overrides for inner pages ---------- */
+.explorer__grid > .reveal { display: flex; }
+.explorer__grid > .reveal > * { flex: 1; min-width: 0; }
+.p-card { background: #fff; border: none; box-shadow: var(--shadow-card); border-radius: 20px; padding: 22px; }
+.p-card:hover { box-shadow: var(--shadow-float); border: none; }
+.p-card small { color: var(--ink-soft); }
+.explorer__count { color: var(--ink-soft); }
+.p-card .pill--outline, .modal .pill--outline, .pill--outline { color: var(--ink-soft); border-color: var(--line); }
+.filter-pill { background: #fff; border-color: transparent; box-shadow: var(--shadow-card); }
+.filter-pill:hover { border-color: var(--line); }
+.filter-pill.is-active { background: var(--ink); color: #fff; }
+
+.about-fact, .leader-card, .docs-card, .facility-card, .contact-card, .form-card, .directory-wrap, .testimonial__card {
+  background: #fff; border: none; box-shadow: var(--shadow-card); border-radius: 22px;
+}
+.leader-card:hover, .facility-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-float); }
+.leader-card__avatar { background: var(--yellow); color: var(--ink); }
+.leader-card small { color: var(--orange); }
+.mv-card { background: #fff; border: none; box-shadow: var(--shadow-card); border-radius: 24px; }
+.mv-card--mission { background: var(--ink); }
+.step-card { background: #fff; border: none; border-radius: 22px; box-shadow: var(--shadow-card); }
+.step-card__n { color: var(--orange); font-family: var(--font-serif); font-style: italic; }
+.h2--serif em, .page-hero h1 em, .section-head h2 em { font-family: var(--font-serif); font-style: italic; }
+.mv-card h3, .about-copy h2, .section-head h2 { font-family: var(--font-sans); }
+.mv-card--mission .pill--saffron { background: var(--yellow); }
+.facility-card__icon, .contact-card__icon { background: var(--soft); color: var(--ink); }
+.form-card input, .field input, .field select, .field textarea { background: var(--soft); border-color: transparent; border-radius: 12px; }
+.field input:focus, .field select:focus, .field textarea:focus { background: #fff; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.08); }
+.docs-grid .docs-card .link-arrow { font-size: 0.8rem; }
+.page-hero p.lead { color: var(--ink-soft); }
+.empty-state { background: #fff; }
+.notices-toolbar .filter-list { flex: 1; justify-content: flex-end; }
+.notice-list--full .notice-row { grid-template-columns: 110px 1fr auto auto; }
+.directory-table a { color: var(--ink); }
+.map-frame { border: none; box-shadow: var(--shadow-card); }
+.gallery-item { box-shadow: var(--shadow-card); }
+.faq-list { border-top: none; }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item button { font-family: var(--font-sans); font-weight: 500; letter-spacing: -0.03em; }
+.cta-band { background: var(--ink) !important; border-radius: var(--radius-xl); }
+.cta-band p { color: rgba(255, 255, 255, 0.72); }
