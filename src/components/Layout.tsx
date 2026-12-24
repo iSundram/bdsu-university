@@ -143,6 +143,23 @@ function Header() {
             </button>
           </div>
         </div>
+        <div className="header-dock" aria-hidden={!scrolled}>
+          <Link to="/" className="header-dock__brand" aria-label="Babu Dinesh Singh University — home">
+            <img src="/assets/logo.png" alt="Babu Dinesh Singh University" />
+          </Link>
+          <div className="header-dock__right">
+            <span className="header-dock__label">Menu</span>
+            <button
+              className={`menu-toggle menu-toggle--dock ${open ? 'is-open' : ''}`}
+              onClick={() => setOpen((o) => !o)}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              tabIndex={scrolled ? 0 : -1}
+            >
+              <MenuLines open={open} />
+            </button>
+          </div>
+        </div>
       </header>
 
       <div className={`menu-overlay ${open ? 'is-open' : ''}`} aria-hidden={!open}>
