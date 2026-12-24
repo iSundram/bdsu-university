@@ -15,6 +15,7 @@ import {
   Send,
 } from 'lucide-react'
 import { FACULTIES, UNIVERSITY } from '../data/site'
+import Loader from './Loader'
 
 const NAV = [
   { label: 'Home', to: '/' },
@@ -236,6 +237,7 @@ function ScrollToTop() {
 export default function Layout() {
   return (
     <>
+      <Loader />
       <a href="#main" className="skip-link">Skip to content</a>
       <RippleEffect />
       <Header />
