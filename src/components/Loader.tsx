@@ -40,15 +40,15 @@ export default function Loader() {
         <svg className="loader__svg" viewBox="0 0 360 124" fill="none" preserveAspectRatio="none">
           <defs>
             <linearGradient id="loaderGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#ff5a2b" />
-              <stop offset="0.28" stopColor="#f5b93a" />
-              <stop offset="0.5" stopColor="#bfe9d2" />
-              <stop offset="0.72" stopColor="#cfcbfa" />
-              <stop offset="0.9" stopColor="#cfe4f4" />
-              <stop offset="1" stopColor="#ff5a2b" />
+              <stop offset="0" stopColor="#0f3d5c" />
+              <stop offset="0.22" stopColor="#0f8f86" />
+              <stop offset="0.42" stopColor="#bfe9d2" />
+              <stop offset="0.62" stopColor="#f5b93a" />
+              <stop offset="0.82" stopColor="#ff5a2b" />
+              <stop offset="1" stopColor="#0f3d5c" />
             </linearGradient>
             <filter id="loaderGlow" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="3.2" result="blur" />
+              <feGaussianBlur stdDeviation="2" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="blur" />
@@ -61,7 +61,7 @@ export default function Loader() {
             d="M 180 2 H 330 A 28 28 0 0 1 358 30 V 94 A 28 28 0 0 1 330 122 H 30 A 28 28 0 0 1 2 94 V 30 A 28 28 0 0 1 30 2 H 180"
             pathLength={1}
             stroke="url(#loaderGrad)"
-            strokeWidth="2.6"
+            strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
             filter="url(#loaderGlow)"

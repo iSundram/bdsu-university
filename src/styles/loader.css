@@ -14,9 +14,9 @@
 
 .loader__box {
   position: relative;
-  width: min(360px, calc(100vw - 40px));
+  width: min(380px, calc(100vw - 36px));
   aspect-ratio: 360 / 124;
-  border-radius: 27px;
+  border-radius: clamp(20px, 6vw, 27px);
   background: #fff;
   display: flex;
   align-items: center;
@@ -43,7 +43,7 @@
   pointer-events: none;
 }
 .loader__logo {
-  height: clamp(26px, 5vw, 38px);
+  height: clamp(40px, 9.4vw, 58px);
   width: auto;
   opacity: 0;
   animation: loaderLogoIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
@@ -66,12 +66,12 @@
 @keyframes loaderLogoIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
 @keyframes loaderBoxIn { from { opacity: 0; transform: scale(0.9) translateY(14px); } to { opacity: 1; transform: scale(1); } }
 @keyframes loaderGlowPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 90, 43, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(15, 143, 134, 0); }
   50% { box-shadow: 0 0 34px 2px rgba(255, 90, 43, 0.22), 0 0 24px 4px rgba(191, 233, 210, 0.25); }
 }
 @keyframes loaderGlowLine {
   0%, 100% { filter: url(#loaderGlow) drop-shadow(0 0 0 rgba(255, 255, 255, 0)); }
-  50% { filter: url(#loaderGlow) drop-shadow(0 0 8px rgba(255, 90, 43, 0.5)); }
+  50% { filter: url(#loaderGlow) drop-shadow(0 0 7px rgba(245, 185, 58, 0.55)); }
 }
 
 /* Box morphs toward the fixed header pill position while fading away */
@@ -102,4 +102,10 @@ main {
   .loader__box, .loader__logo { animation-duration: 0.001ms !important; animation-delay: 0s !important; opacity: 1; transform: none; }
   .loader__path { animation: none; stroke-dashoffset: 0; }
   .loader.is-exit .loader__box { transform: scale(0.95); opacity: 0; }
+}
+
+@media (max-width: 520px) {
+  .loader__box { aspect-ratio: 360 / 128; }
+  .loader__logo { height: clamp(34px, 11vw, 44px); }
+  .loader.is-exit .loader__box { transform: translateY(calc(-50vh + 36px)) scale(0.16); }
 }
