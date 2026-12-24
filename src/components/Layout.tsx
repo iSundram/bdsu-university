@@ -95,44 +95,13 @@ function Header() {
 
   return (
     <>
-      <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="container header__inner">
-          <Link to="/" className="brand" aria-label="Babu Dinesh Singh University — home">
-            <img src="/assets/logo.png" alt="Babu Dinesh Singh University" className="brand__full" />
-            <img src="/assets/logo-seal.png" alt="Babu Dinesh Singh University" className="brand__seal" />
+      <header className={`header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
+        <div className="header-pill">
+          <Link to="/" className="header-pill__brand" aria-label="Babu Dinesh Singh University — home" onClick={() => setOpen(false)}>
+            <img src="/assets/logo.png" alt="Babu Dinesh Singh University" />
           </Link>
-          <nav className="nav" aria-label="Primary">
-            {NAV.map((item) => (
-              <div className="nav__item" key={item.to}>
-                <NavLink to={item.to} className={({ isActive }) => `nav__link ${isActive ? 'active' : ''}`} end={item.to === '/'}>
-                  {item.label}
-                  {item.mega && <ChevronDown size={13} />}
-                </NavLink>
-                {item.mega && (
-                  <div className="mega">
-                    <div className="mega__head">
-                      <span className="eyebrow eyebrow--plain">16 Faculties · 70+ Programmes</span>
-                      <Link to="/academics" className="link-arrow">
-                        Explore all <ArrowUpRight size={14} />
-                      </Link>
-                    </div>
-                    <div className="mega__grid">
-                      {FACULTIES.map((f) => (
-                        <Link key={f.id} to={`/academics?faculty=${f.id}`} className="mega__link">
-                          {f.name.replace('Faculty of ', '')}
-                          <ArrowUpRight size={13} />
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </nav>
-          <div className="nav__actions">
-            <Link to="/admissions" className="btn btn--dark btn--sm">
-              Apply Now <ArrowUpRight size={15} />
-            </Link>
+          <div className="header-pill__right">
+            <span className="header-pill__label">{open ? 'Close' : 'Menu'}</span>
             <button
               className={`menu-toggle ${open ? 'is-open' : ''}`}
               onClick={() => setOpen((o) => !o)}
@@ -143,40 +112,11 @@ function Header() {
             </button>
           </div>
         </div>
-        <div className="header-dock" aria-hidden={!scrolled}>
-          <Link to="/" className="header-dock__brand" aria-label="Babu Dinesh Singh University — home">
-            <img src="/assets/logo.png" alt="Babu Dinesh Singh University" />
-          </Link>
-          <div className="header-dock__right">
-            <span className="header-dock__label">Menu</span>
-            <button
-              className={`menu-toggle menu-toggle--dock ${open ? 'is-open' : ''}`}
-              onClick={() => setOpen((o) => !o)}
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              aria-expanded={open}
-              tabIndex={scrolled ? 0 : -1}
-            >
-              <MenuLines open={open} />
-            </button>
-          </div>
-        </div>
       </header>
 
       <div className={`menu-overlay ${open ? 'is-open' : ''}`} aria-hidden={!open}>
         <button className="menu-overlay__backdrop" aria-label="Close menu" onClick={() => setOpen(false)} />
         <div className="menu-card" role="dialog" aria-modal="true" aria-label="Site menu">
-          <div className="menu-bar">
-            <Link to="/" onClick={() => setOpen(false)} aria-label="Babu Dinesh Singh University — home">
-              <img src="/assets/logo.png" alt="Babu Dinesh Singh University" className="menu-bar__logo" />
-            </Link>
-            <div className="menu-bar__right">
-              <span className="menu-bar__close-label">Close</span>
-              <button className="menu-close" onClick={() => setOpen(false)} aria-label="Close menu">
-                <MenuLines open />
-              </button>
-            </div>
-          </div>
-
           <nav className="menu-list" aria-label="Full menu">
             {NAV.map((item, i) => (
               <Link
